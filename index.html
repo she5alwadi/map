@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map { height: 600px; width: 100%; }
+        .leaflet-popup-content-wrapper { text-align: center; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Initialize the map centered on Greater Toronto Area
+        const map = L.map('map').setView([43.6532, -79.3832], 10);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // City data with coordinates and prices
+        const cities = [
+            { name: "Mississauga", lat: 43.5890, lng: -79.6441, price: 6 },
+            { name: "Caledon", lat: 43.8754, lng: -79.8567, price: 15 },
+            { name: "Brampton", lat: 43.7315, lng: -79.7624, price: 8 },
+            { name: "Oakville", lat: 43.4675, lng: -79.6829, price: 8 },
+            { name: "Milton", lat: 43.5183, lng: -79.8747, price: 8 },
+            { name: "Burlington", lat: 43.3862, lng: -79.8371, price: 10 },
+            { name: "Hamilton", lat: 43.2557, lng: -79.8711, price: 15 },
+            { name: "Etobicoke", lat: 43.6205, lng: -79.5132, price: 8 },
+            { name: "North York", lat: 43.7615, lng: -79.4111, price: 10 },
+            { name: "Scarborough", lat: 43.7764, lng: -79.2318, price: 17 },
+            { name: "Markham", lat: 43.8561, lng: -79.3370, price: 17 },
+            { name: "Vaughan", lat: 43.8361, lng: -79.4983, price: 15 },
+            { name: "Richmond Hill", lat: 43.8828, lng: -79.4403, price: 17 },
+            { name: "Woodbridge", lat: 43.7844, lng: -79.5891, price: 12 },
+            { name: "Toronto", lat: 43.6532, lng: -79.3832, price: 9 },
+            { name: "Georgetown", lat: 43.6501, lng: -79.9163, price: 10 },
+            { name: "Pickering", lat: 43.8384, lng: -79.0868, price: 20 },
+            { name: "Ajax", lat: 43.8509, lng: -79.0209, price: 22 },
+            { name: "Whitby", lat: 43.8975, lng: -78.9429, price: 25 },
+            { name: "Oshawa", lat: 43.8971, lng: -78.8635, price: 25 }
+        ];
+
+        // Add markers with popups
+        cities.forEach(city => {
+            L.marker([city.lat, city.lng])
+                .addTo(map)
+                .bindPopup(`<b>${city.name}</b><br>Price: $${city.price}`);
+        });
+    </script>
+</body>
+</html>
